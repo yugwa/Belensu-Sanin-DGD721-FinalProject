@@ -19,7 +19,7 @@ public class Gardener : MonoBehaviour
     private int water;
     private int score;
 
-    // ---------- PROTECTED VALUE: Water ----------
+    // PROTECTED VALUE: Water
     // Setter'da bir GUARD (koruma) var:
     //   - su asla 0'in altina inemez
     //   - su asla maxWater'in ustune cikamaz
