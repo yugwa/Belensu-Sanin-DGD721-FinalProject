@@ -1,31 +1,20 @@
 using UnityEngine;
 
-// ROL: INCREASES THE VALUE (degeri artiran sey)
-// Bahcedeki kuyu. Bahcivan kuyuya degdiginde kovasina su doldurur.
-// Su miktari asla MaxWater'i gecemez, cunku Gardener.Water setter'indaki guard bunu engeller.
+// ROL: INCREASES THE VALUE (degeri artiran sey) + CHILD CLASS
+// "Well : GardenObject" -> Well, GardenObject'ten miras aliyor (inheritance).
+// OnTriggerEnter ve GetComponent burada YOK, cunku onlar base class'ta.
+// Well sadece dokununca ne olacagini soyluyor.
 
-public class Well : MonoBehaviour
+public class Well : GardenObject
 {
-    [SerializeField] private int refillAmount = 4; // her ziyarette eklenen su
-
-    private void OnTriggerEnter(Collider other)
+    // OVERRIDE: base class'taki virtual Apply'i kuyuya gore degistiriyoruz.
+    protected override void Apply(Gardener gardener)
     {
-        Gardener gardener = other.GetComponent<Gardener>();
-        if (gardener == null)
-        {
-            return;
-        }
+        // waterAmount base class'ta protected oldugu icin burada kullanabiliyoruz.
+        // Su 8, waterAmount 4 ise 12 olmaz: Gardener.Water setter'indaki guard 10'da tutar.
+        gardener.Water = gardener.Water + waterAmount;
 
-        if (gardener.IsFull)
-        {
-            Debug.Log("Kova zaten dolu.");
-            return;
-        }
-
-        // SUYU ARTIR: ornegin su 8, refillAmount 4 ise 12 olmaz,
-        // setter'daki guard sayesinde 10'da (MaxWater) kalir.
-        gardener.Water = gardener.Water + refillAmount;
-
-        Debug.Log("Kuyudan su alindi. Su: " + gardener.Water + " / " + gardener.MaxWater);
+        // base.Apply: base class'taki ortak davranisi da calistir (Console'a su miktarini yaz).
+        base.Apply(gardener);
     }
 }
