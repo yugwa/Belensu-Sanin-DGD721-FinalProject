@@ -10,6 +10,13 @@ public class Well : GardenObject
     // OVERRIDE: base class'taki virtual Apply'i kuyuya gore degistiriyoruz.
     protected override void Apply(Gardener gardener)
     {
+        // IsFull: Gardener'daki hesaplanan property. Kova doluysa su ekleme.
+        if (gardener.IsFull)
+        {
+            Debug.Log("Kova zaten dolu.");
+            return;
+        }
+
         // waterAmount base class'ta protected oldugu icin burada kullanabiliyoruz.
         // Su 8, waterAmount 4 ise 12 olmaz: Gardener.Water setter'indaki guard 10'da tutar.
         gardener.Water = gardener.Water + waterAmount;
