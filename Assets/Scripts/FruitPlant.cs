@@ -1,26 +1,28 @@
 using UnityEngine;
 
-// ROL: DECREASES THE VALUE (degeri azaltan sey)
-// Bahcedeki bir meyve fidesi. Bahcivan fideye degdiginde fideyi sular:
+// ROL: DECREASES THE VALUE (degeri azaltan sey) + CHILD CLASS
+// "FruitPlant : GardenObject" -> FruitPlant, GardenObject'ten miras aliyor.
+// Bahcivan fideye degdiginde fideyi sular:
 //   - bahcivanin kovasindaki SU azalir
 //   - fide buyur
 //   - yeterince sulaninca meyve olgunlasir ve oyuncu puan kazanir
+// OnTriggerEnter ve GetComponent burada YOK, base class'ta (GardenObject).
 // Burada FruitType veri sinifindan "new" ile bir nesne olusturuyoruz.
 
-public class FruitPlant : MonoBehaviour
+public class FruitPlant : GardenObject
 {
     // Inspector'dan her fide icin farkli meyve ayarlanabilir (Elma, Cilek, Portakal...)
+    // Not: her sulamada harcanan su miktari "waterAmount", base class'tan geliyor.
     [SerializeField] private string fruitName = "Elma";
     [SerializeField] private int waterNeeded = 3;    // olgunlasmasi icin kac kez sulanmali
     [SerializeField] private int points = 10;        // olgunlasinca kac puan verir
-    [SerializeField] private int waterCost = 2;      // her sulamada kovadan ne kadar su gider
     [SerializeField] private Color ripeColor = Color.red; // olgunlasinca alacagi renk
 
     private FruitType fruitType;   // veri sinifimizin nesnesi
     private int timesWatered;
     private bool isRipe;
 
-    // Hesaplanan/okunur property
+    // Okunur property
     public bool IsRipe
     {
         get { return isRipe; }
@@ -35,36 +37,44 @@ public class FruitPlant : MonoBehaviour
         isRipe = false;
     }
 
-    // Baska bir collider bu nesnenin trigger alanina girdiginde Unity bu metodu cagirir.
-    private void OnTriggerEnter(Collider other)
+    // OVERRIDE: base class'taki virtual Apply'i fideye gore degistiriyoruz.
+    // Fideye dokununca ne olur? -> sulanir.
+    protected override void Apply(Gardener gardener)
     {
-        // Degen nesne bahcivan mi? Degilse (null) hicbir sey yapma.
-        Gardener gardener = other.GetComponent<Gardener>();
-        if (gardener == null)
+        if (CanBeWatered(gardener))
         {
-            return;
+            // SUYU AZALT: property'nin setter'i calisir, guard 0'in altina inmesine izin vermez
+            gardener.Water = gardener.Water - waterAmount;
+            Grow(gardener);
+            base.Apply(gardener);   // base class'taki ortak log da calissin
         }
+    }
 
+    // Fide sulanabilir mi? Olgunsa veya kovada yeterli su yoksa hayir.
+    private bool CanBeWatered(Gardener gardener)
+    {
         if (isRipe)
         {
             Debug.Log(fruitType.Name + " zaten olgun.");
-            return;
+            return false;
         }
 
-        if (gardener.Water < waterCost)
+        if (gardener.Water < waterAmount)
         {
             Debug.Log("Yeterli su yok! Once kuyudan su al.");
-            return;
+            return false;
         }
 
-        // SUYU AZALT: property'nin setter'i calisir, guard 0'in altina inmesine izin vermez
-        gardener.Water = gardener.Water - waterCost;
-        timesWatered = timesWatered + 1;
+        return true;
+    }
 
-        // Fide her sulamada biraz buyusun
+    // Fide her sulamada biraz buyur, yeterince sulaninca olgunlasir
+    private void Grow(Gardener gardener)
+    {
+        timesWatered = timesWatered + 1;
         transform.localScale = transform.localScale * 1.2f;
 
-        Debug.Log(fruitType.Name + " sulandi (" + timesWatered + "/" + fruitType.WaterNeeded + "). Kalan su: " + gardener.Water);
+        Debug.Log(fruitType.Name + " sulandi (" + timesWatered + "/" + fruitType.WaterNeeded + ")");
 
         if (timesWatered >= fruitType.WaterNeeded)
         {

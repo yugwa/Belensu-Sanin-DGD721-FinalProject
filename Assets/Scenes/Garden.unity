@@ -517,7 +517,7 @@ MonoBehaviour:
   fruitName: Cilek
   waterNeeded: 2
   points: 5
-  waterCost: 2
+  waterAmount: 2
   ripeColor: {r: 1, g: 0.3, b: 0.5, a: 1}
 --- !u!23 &1362519392
 MeshRenderer:
@@ -647,7 +647,7 @@ MonoBehaviour:
   fruitName: Portakal
   waterNeeded: 4
   points: 20
-  waterCost: 2
+  waterAmount: 2
   ripeColor: {r: 1, g: 0.55, b: 0, a: 1}
 --- !u!23 &1491784065
 MeshRenderer:
@@ -777,7 +777,7 @@ MonoBehaviour:
   fruitName: Elma
   waterNeeded: 3
   points: 10
-  waterCost: 2
+  waterAmount: 2
   ripeColor: {r: 1, g: 0, b: 0, a: 1}
 --- !u!23 &1502933301
 MeshRenderer:
