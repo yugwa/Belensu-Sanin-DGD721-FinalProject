@@ -10,6 +10,16 @@ A small 3D Unity game about growing fruit in my home garden. The player controls
 - **Increases it** = `Well` (the gardener refills the watering can here)
 - **Data class** = `FruitType(name, waterNeeded, points)` (normal C# class, created with `new` in `FruitPlant.Start()`)
 
+## Inheritance (Step 2)
+
+- **Base class** = `GardenObject : MonoBehaviour`
+  - the touch code (`OnTriggerEnter` + `GetComponent<Gardener>()`) is written only once, here
+  - `protected int waterAmount` is shared with the children
+  - `protected virtual void Apply(Gardener gardener)` writes the gardener's water to the Console
+- **Child classes** (each one overrides `Apply` and calls `base.Apply`):
+  - `FruitPlant : GardenObject` uses `waterAmount` water and makes the plant grow
+  - `Well : GardenObject` adds `waterAmount` water to the watering can
+
 ## Controls
 
 - `W A S D` or arrow keys: move
