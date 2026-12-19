@@ -58,11 +58,20 @@ public class Gardener : MonoBehaviour
         get { return maxWater; }
     }
 
-    // Skor disaridan okunabilir ama dogrudan degistirilemez (set yok).
-    // Skoru artirmanin tek yolu AddScore() metodu.
+    // GUARD'LI 2. PROPERTY: Score asla 0'in altina inemez.
+    // "private set": herkes okuyabilir ama sadece Gardener'in kendisi degistirebilir.
+    // Baska scriptler skoru ancak AddScore() ile artirabilir.
     public int Score
     {
         get { return score; }
+        private set
+        {
+            if (value < 0)
+            {
+                value = 0;
+            }
+            score = value;
+        }
     }
 
     // Start(): oyun basladiginda bir kez calisir.
@@ -70,7 +79,7 @@ public class Gardener : MonoBehaviour
     private void Start()
     {
         Water = startWater;   // field'a degil property'ye yaziyoruz -> guard burada da calisir
-        score = 0;
+        Score = 0;
     }
 
     // Update(): her karede (frame) bir kez calisir.
@@ -120,7 +129,7 @@ public class Gardener : MonoBehaviour
     {
         if (amount > 0)
         {
-            score = score + amount;
+            Score = Score + amount;
         }
     }
 
