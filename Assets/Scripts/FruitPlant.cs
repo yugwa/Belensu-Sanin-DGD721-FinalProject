@@ -37,6 +37,12 @@ public class FruitPlant : GardenObject
         isRipe = false;
     }
 
+    // Base class'taki ABSTRACT metodu yazmak zorundayiz.
+    public override string GetDescription()
+    {
+        return fruitType.Name + " fidesi (" + timesWatered + "/" + fruitType.WaterNeeded + ")";
+    }
+
     // OVERRIDE: base class'taki virtual Apply'i fideye gore degistiriyoruz.
     // Fideye dokununca ne olur? -> sulanir.
     public override void Apply(Gardener gardener)

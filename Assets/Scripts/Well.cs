@@ -7,6 +7,12 @@ using UnityEngine;
 
 public class Well : GardenObject
 {
+    // Base class'taki ABSTRACT metodu yazmak zorundayiz.
+    public override string GetDescription()
+    {
+        return "Kuyu (+" + waterAmount + " su)";
+    }
+
     // OVERRIDE: base class'taki virtual Apply'i kuyuya gore degistiriyoruz.
     public override void Apply(Gardener gardener)
     {

@@ -9,7 +9,9 @@ using UnityEngine;
 // Dokunma kodu (OnTriggerEnter + GetComponent) tek bir kez burada yaziliyor.
 // Child class'lar sadece "dokununca NE olacagini" Apply() icinde soyluyor.
 
-public class GardenObject : MonoBehaviour
+// ABSTRACT: "GardenObject" tek basina bir sey degildir, sadece ortak fikirdir.
+// Bu yuzden dogrudan bir GameObject'e eklenemez, sadece child'lari eklenir.
+public abstract class GardenObject : MonoBehaviour
 {
     // PROTECTED: private gibi disaridan erisilemez,
     // AMA bu siniftan miras alan child class'lar (FruitPlant, Well, Mole) kullanabilir.
@@ -32,12 +34,16 @@ public class GardenObject : MonoBehaviour
         Apply(gardener);
     }
 
+    // ABSTRACT METOT: govdesi yok. Her child bunu yazmak ZORUNDA, yoksa kod derlenmez.
+    // (virtual'dan farki: virtual'in hazir bir govdesi var, override istege bagli.)
+    public abstract string GetDescription();
+
     // VIRTUAL METOT: child class'lar bunu "override" ile kendi isine gore degistirebilir.
     // Buradaki hali ortak davranis: kim neye dokundu, su kac oldu, Console'a yaz.
     // Child'lar "base.Apply(gardener)" yazarak bu ortak davranisi da calistirabilir.
     // public: GardenManager da bu metodu GardenObject[] dizisi uzerinden cagiriyor.
     public virtual void Apply(Gardener gardener)
     {
-        Debug.Log(gameObject.name + " -> Su: " + gardener.Water + " / " + gardener.MaxWater);
+        Debug.Log(GetDescription() + " -> Su: " + gardener.Water + " / " + gardener.MaxWater);
     }
 }

@@ -7,6 +7,12 @@ using UnityEngine;
 
 public class Mole : GardenObject
 {
+    // Base class'taki ABSTRACT metodu yazmak zorundayiz.
+    public override string GetDescription()
+    {
+        return "Kostebek (-" + waterAmount + " su)";
+    }
+
     // OVERRIDE: base class'taki virtual Apply'i kostebege gore degistiriyoruz.
     public override void Apply(Gardener gardener)
     {
