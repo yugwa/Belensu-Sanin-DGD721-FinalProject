@@ -8,7 +8,7 @@ using UnityEngine;
 public class Well : GardenObject
 {
     // OVERRIDE: base class'taki virtual Apply'i kuyuya gore degistiriyoruz.
-    protected override void Apply(Gardener gardener)
+    public override void Apply(Gardener gardener)
     {
         // IsFull: Gardener'daki hesaplanan property. Kova doluysa su ekleme.
         if (gardener.IsFull)

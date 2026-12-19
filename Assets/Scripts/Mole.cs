@@ -8,7 +8,7 @@ using UnityEngine;
 public class Mole : GardenObject
 {
     // OVERRIDE: base class'taki virtual Apply'i kostebege gore degistiriyoruz.
-    protected override void Apply(Gardener gardener)
+    public override void Apply(Gardener gardener)
     {
         // IsEmpty: Gardener'daki hesaplanan property. Kova bossa calacak su yok.
         if (gardener.IsEmpty)

@@ -39,7 +39,7 @@ public class FruitPlant : GardenObject
 
     // OVERRIDE: base class'taki virtual Apply'i fideye gore degistiriyoruz.
     // Fideye dokununca ne olur? -> sulanir.
-    protected override void Apply(Gardener gardener)
+    public override void Apply(Gardener gardener)
     {
         if (CanBeWatered(gardener))
         {

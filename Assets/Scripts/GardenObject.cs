@@ -12,8 +12,8 @@ using UnityEngine;
 public class GardenObject : MonoBehaviour
 {
     // PROTECTED: private gibi disaridan erisilemez,
-    // AMA bu siniftan miras alan child class'lar (FruitPlant, Well) kullanabilir.
-    // Fide icin: her sulamada harcanan su. Kuyu icin: her ziyarette eklenen su.
+    // AMA bu siniftan miras alan child class'lar (FruitPlant, Well, Mole) kullanabilir.
+    // Fide icin: harcanan su. Kuyu icin: eklenen su. Kostebek icin: calinan su.
     [SerializeField] protected int waterAmount = 2;
 
     // Bahcivan bu nesnenin trigger alanina girince Unity bu metodu cagirir.
@@ -35,7 +35,8 @@ public class GardenObject : MonoBehaviour
     // VIRTUAL METOT: child class'lar bunu "override" ile kendi isine gore degistirebilir.
     // Buradaki hali ortak davranis: kim neye dokundu, su kac oldu, Console'a yaz.
     // Child'lar "base.Apply(gardener)" yazarak bu ortak davranisi da calistirabilir.
-    protected virtual void Apply(Gardener gardener)
+    // public: GardenManager da bu metodu GardenObject[] dizisi uzerinden cagiriyor.
+    public virtual void Apply(Gardener gardener)
     {
         Debug.Log(gameObject.name + " -> Su: " + gardener.Water + " / " + gardener.MaxWater);
     }
