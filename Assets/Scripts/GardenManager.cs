@@ -3,8 +3,9 @@ using UnityEngine.InputSystem;
 
 // ROL: BASE CLASS TIPINDE DIZI (array) + POLYMORPHISM
 // Bahcedeki her seyi tek bir GardenObject[] dizisinde tutar.
-// Oyuncu Space'e basinca "bahce turu" yapilir:
-// dizideki her nesnenin Apply() metodu sirayla cagrilir.
+//   Space -> "bahce turu": dizideki her nesnenin Apply() metodu cagrilir.
+//   R     -> oyun basa doner: IRestartable olan her seyin Restart()'i cagrilir.
+// Butun meyveler olgunlasinca oyun kazanilir.
 
 public class GardenManager : MonoBehaviour
 {
@@ -14,7 +15,31 @@ public class GardenManager : MonoBehaviour
     // FruitPlant, Well ve Mole birlikte konabilir: hepsi birer GardenObject.
     [SerializeField] private GardenObject[] gardenObjects;
 
-    [SerializeField] private int toursLeft = 1;   // oyuncunun kac tur hakki var
+    [SerializeField] private int toursPerGame = 1;   // oyun basina tur hakki
+
+    private int toursLeft;
+
+    // HESAPLANAN PROPERTY: butun fideler olgun mu?
+    public bool IsWon
+    {
+        get
+        {
+            foreach (GardenObject gardenObject in gardenObjects)
+            {
+                // "is": bu nesne bir FruitPlant mi? Oyleyse "plant" adiyla kullan.
+                if (gardenObject is FruitPlant plant && !plant.IsRipe)
+                {
+                    return false;   // olgun olmayan bir fide bulundu
+                }
+            }
+            return true;
+        }
+    }
+
+    private void Start()
+    {
+        toursLeft = toursPerGame;
+    }
 
     private void Update()
     {
@@ -28,6 +53,10 @@ public class GardenManager : MonoBehaviour
         if (keyboard.spaceKey.wasPressedThisFrame)
         {
             StartTour();
+        }
+        if (keyboard.rKey.wasPressedThisFrame)
+        {
+            RestartGame();
         }
     }
 
@@ -48,6 +77,33 @@ public class GardenManager : MonoBehaviour
         foreach (GardenObject gardenObject in gardenObjects)
         {
             gardenObject.Apply(gardener);
+        }
+    }
+
+    private void RestartGame()
+    {
+        toursLeft = toursPerGame;
+        gardener.Restart();
+
+        // INTERFACE KULLANIMI: nesne IRestartable ise sifirla.
+        // Kuyu ve kostebekte degisen bir sey yok, onlar IRestartable degil.
+        foreach (GardenObject gardenObject in gardenObjects)
+        {
+            if (gardenObject is IRestartable restartable)
+            {
+                restartable.Restart();
+            }
+        }
+        Debug.Log("Oyun yeniden basladi.");
+    }
+
+    private void OnGUI()
+    {
+        GUI.Label(new Rect(10, 85, 500, 30), "WASD: yuru   Space: bahce turu (" + toursLeft + ")   R: yeniden basla");
+
+        if (IsWon)
+        {
+            GUI.Label(new Rect(10, 110, 500, 30), "KAZANDIN! Butun meyveler olgunlasti.");
         }
     }
 }

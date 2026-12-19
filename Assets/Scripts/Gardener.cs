@@ -7,7 +7,7 @@ using UnityEngine.InputSystem; // Projede yeni Input System acik oldugu icin kla
 // MonoBehaviour oldugu icin bir GameObject'e eklenir ve CONSTRUCTOR KULLANILMAZ.
 // Baslangic degerleri Start() icinde verilir.
 
-public class Gardener : MonoBehaviour
+public class Gardener : MonoBehaviour, IRestartable
 {
     // [SerializeField] private: field private kalir (disaridaki kod erisemez)
     // ama Unity Inspector'da gorunur, degeri oradan ayarlanabilir.
@@ -18,6 +18,7 @@ public class Gardener : MonoBehaviour
     // Inspector'da gorunmeyen private field'lar
     private int water;
     private int score;
+    private Vector3 startPosition;   // Restart'ta buraya doner
 
     // PROTECTED VALUE: Water
     // Setter'da bir GUARD (koruma) var:
@@ -78,8 +79,16 @@ public class Gardener : MonoBehaviour
     // MonoBehaviour'da constructor yerine baslangic degerlerini burada veriyoruz.
     private void Start()
     {
+        startPosition = transform.position;
+        Restart();
+    }
+
+    // INTERFACE METODU (IRestartable): bahcivani baslangic haline dondurur.
+    public void Restart()
+    {
         Water = startWater;   // field'a degil property'ye yaziyoruz -> guard burada da calisir
         Score = 0;
+        transform.position = startPosition;
     }
 
     // Update(): her karede (frame) bir kez calisir.

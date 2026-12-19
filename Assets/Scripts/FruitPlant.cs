@@ -9,7 +9,7 @@ using UnityEngine;
 // OnTriggerEnter ve GetComponent burada YOK, base class'ta (GardenObject).
 // Burada FruitType veri sinifindan "new" ile bir nesne olusturuyoruz.
 
-public class FruitPlant : GardenObject
+public class FruitPlant : GardenObject, IRestartable
 {
     // Inspector'dan her fide icin farkli meyve ayarlanabilir (Elma, Cilek, Portakal...)
     // Not: her sulamada harcanan su miktari "waterAmount", base class'tan geliyor.
@@ -21,6 +21,8 @@ public class FruitPlant : GardenObject
     private FruitType fruitType;   // veri sinifimizin nesnesi
     private int timesWatered;
     private bool isRipe;
+    private Vector3 startScale;    // Restart icin ilk boyut
+    private Color startColor;      // Restart icin ilk renk
 
     // Okunur property
     public bool IsRipe
@@ -33,8 +35,18 @@ public class FruitPlant : GardenObject
         // DATA CLASS NESNESI OLUSTURMA: constructor burada calisir
         fruitType = new FruitType(fruitName, waterNeeded, points);
 
+        startScale = transform.localScale;
+        startColor = GetComponent<Renderer>().material.color;
+        Restart();
+    }
+
+    // INTERFACE METODU (IRestartable): fideyi sulanmamis haline dondurur.
+    public void Restart()
+    {
         timesWatered = 0;
         isRipe = false;
+        transform.localScale = startScale;
+        GetComponent<Renderer>().material.color = startColor;
     }
 
     // Base class'taki ABSTRACT metodu yazmak zorundayiz.
@@ -94,11 +106,7 @@ public class FruitPlant : GardenObject
         isRipe = true;
         gardener.AddScore(fruitType.Points);
 
-        Renderer plantRenderer = GetComponent<Renderer>();
-        if (plantRenderer != null)
-        {
-            plantRenderer.material.color = ripeColor;
-        }
+        GetComponent<Renderer>().material.color = ripeColor;
 
         Debug.Log(fruitType.Name + " olgunlasti! +" + fruitType.Points + " puan. Toplam: " + gardener.Score);
     }

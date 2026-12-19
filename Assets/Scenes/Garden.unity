@@ -1289,7 +1289,7 @@ MonoBehaviour:
   - {fileID: 1491784064}
   - {fileID: 1909915217}
   - {fileID: 1292517339}
-  toursLeft: 1
+  toursPerGame: 1
 --- !u!4 &2032166976
 Transform:
   m_ObjectHideFlags: 0
